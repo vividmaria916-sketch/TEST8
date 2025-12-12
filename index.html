@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>인재양성과정 리더십 유형 테스트</title>
+  <style>
+    :root{
+      --accent:#0a63d6; /* 삼성 느낌 블루톤 */
+      --muted:#6b7280;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:900px;
+      --gap:14px;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#ffffff 60%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      padding:20px 12px;
+      box-sizing:border-box;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .brand{
+      width:46px;
+      height:46px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#2b8dfd);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 6px 18px rgba(10,99,214,0.12);
+    }
+    h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-0.2px;
+    }
+    .subtitle{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      box-sizing:border-box;
+    }
+
+    .info{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin:12px 0 18px 0;
+      flex-wrap:wrap;
+    }
+    .note{
+      color:var(--muted);
+      font-size:13px;
+    }
+    .legend{
+      font-size:13px;
+      color:var(--muted);
+      background:rgba(10,99,214,0.06);
+      padding:8px 10px;
+      border-radius:10px;
+    }
+
+    .questions{
+      margin-top:6px;
+      display:grid;
+      gap:12px;
+    }
+
+    .q{
+      border-radius:10px;
+      padding:12px;
+      background:linear-gradient(180deg, rgba(10,99,214,0.02), rgba(15,23,42,0.01));
+      display:block;
+    }
+    .q strong{display:block;margin-bottom:8px;font-size:15px;}
+    .choices{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .choice{
+      flex:1 1 calc(20% - 8px);
+      min-width:44px;
+      text-align:center;
+    }
+    .choice input[type="radio"]{
+      display:none;
+    }
+    .choice label{
+      display:block;
+      padding:8px 6px;
+      border-radius:8px;
+      border:1px solid rgba(15,23,42,0.06);
+      cursor:pointer;
+      user-select:none;
+      font-weight:600;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .choice input[type="radio"]:checked + label{
+      background:linear-gradient(180deg,var(--accent),#2b8dfd);
+      color:white;
+      border-color:transparent;
+      box-shadow:0 6px 16px rgba(10,99,214,0.12);
+    }
+
+    .btns{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      margin-top:16px;
+      align-items:center;
+    }
+    .btn{
+      padding:12px 16px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 8px 24px rgba(10,99,214,0.12);
+      flex:1;
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(10,99,214,0.14);
+      flex:1;
+    }
+
+    footer{
+      margin-top:14px;
+      font-size:13px;
+      color:var(--muted);
+      display:flex;
+      justify-content:center;
+    }
+
+    /* 결과 페이지 */
+    .result{
+      display:none;
+    }
+    .result .lead{
+      font-size:16px;
+      font-weight:800;
+      color:var(--accent);
+      margin-bottom:6px;
+    }
+    .result .primary{
+      font-size:20px;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+    }
+    th,td{
+      text-align:left;
+      padding:10px 8px;
+      border-bottom:1px solid #eef2ff;
+      font-size:14px;
+    }
+    th{color:var(--muted); font-weight:700; font-size:13px;}
+    .type-pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(10,99,214,0.06);
+      color:var(--accent);
+      font-weight:800;
+      font-size:13px;
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      .choice{flex:1 1 18%;}
+      .brand{width:42px;height:42px;font-size:16px;border-radius:10px;}
+      .card{padding:12px;}
+      .btn{padding:10px 12px;font-size:14px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">MC</div>
+      <div>
+        <h1>[인재양성과정 리더십 유형 테스트]</h1>
+        <div class="subtitle">아래 각 문항에 대해 1~5점을 선택해주세요. (총 40문항 소요시간 약 4~7분)</div>
+      </div>
+    </header>
+
+    <!-- 테스트 페이지 -->
+    <section id="testPage" class="card">
+      <div class="info">
+        <div class="note">선택 숫자의 의미: <strong>1</strong> 전혀 그렇지 않다 · <strong>2</strong> 그렇지 않은 편이다 · <strong>3</strong> 보통이다 · <strong>4</strong> 그렇다 · <strong>5</strong> 매우 그렇다</div>
+        <div class="legend">문항은 굵은 글씨로 표시됩니다. 모바일에 최적화되어 있습니다.</div>
+      </div>
+
+      <div id="questions" class="questions" aria-live="polite">
+        <!-- 문항은 JS로 생성됩니다 -->
+      </div>
+
+      <div class="btns">
+        <button id="resetBtn" class="btn btn-ghost" type="button" aria-label="설정 초기화">초기화</button>
+        <button id="submitBtn" class="btn btn-primary" type="button">결과 보기</button>
+      </div>
+
+      <footer>
+        <div>테스트 제공자: <strong>Multicampus</strong></div>
+      </footer>
+    </section>
+
+    <!-- 결과 페이지 -->
+    <section id="resultPage" class="card result" aria-live="polite">
+      <div class="lead">당신의 리더십 타입은?</div>
+      <div id="primaryType" class="primary">—</div>
+      <div id="primaryDesc" class="small"></div>
+
+      <hr style="margin:14px 0;border:none;border-top:1px solid #eef2ff;" />
+
+      <div>
+        <div style="font-weight:800;margin-bottom:6px;">유형별 점수 (높은 순서)</div>
+        <table id="scoreTable" aria-describedby="tableDesc">
+          <thead>
+            <tr><th>순위</th><th>유형</th><th>점수</th><th>간단 설명</th></tr>
+          </thead>
+          <tbody>
+            <!-- JS로 채움 -->
+          </tbody>
+        </table>
+        <div id="tableDesc" class="small" style="margin-top:8px;">각 유형별 점수는 해당 문항(10개)의 합계입니다.</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button id="backBtn" class="btn btn-ghost" type="button">테스트 다시하기</button>
+        <button id="exportBtn" class="btn btn-primary" type="button">결과 복사</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 질문 텍스트 배열 (사용자 제공 40문항)
+    const questions = [
+      "나는 업무를 시작할 때 명확한 목표와 기한을 설정하려 한다.",
+      "당장 실행 가능한 방법을 우선적으로 찾는 편이다.",
+      "빠르게 결과를 만들어내는 것에 만족감을 느낀다.",
+      "실행력이 떨어지는 팀원에게 직접적인 피드백을 주는 것이 필요하다고 생각한다.",
+      "업무의 완성도보다 마감 내 결과물을 제출하는 것이 중요하다.",
+      "회의나 의사결정에서 빠르게 결론을 내는 것을 선호한다.",
+      "업무 중 팀원들에게 명확한 지시와 기대치를 전달하려 노력한다.",
+      "목표 달성을 위해 다소 무리한 추진도 감수하는 편이다.",
+      "문제가 생기면 감정보다 해결책을 먼저 찾는다.",
+      "내가 나서서 일을 진두지휘할 때 팀의 성과가 높아지는 경우가 많다.",
+      "나는 동료들과의 관계가 업무만큼 중요하다고 생각한다.",
+      "같이 일하는 사람들의 분위기나 감정을 민감하게 살핀다.",
+      "혼자보다 함께 일할 때 동기부여가 더 잘 된다.",
+      "갈등이 생겼을 때 감정적 충돌을 줄이기 위해 중재자 역할을 맡는다.",
+      "감사 인사나 격려의 말을 자주 전하는 편이다.",
+      "회의나 대화 중 사람들의 말하지 않은 뉘앙스까지 파악하려 한다.",
+      "갈등이 생기면 관계를 해치지 않도록 조심스럽게 접근한다.",
+      "팀의 소통 분위기를 부드럽게 만드는 데 신경을 쓴다.",
+      "팀 내 분위기나 팀원 간 관계를 더 좋게 만들기 위한 행동을 자주 한다.",
+      "팀원들이 편안하게 느끼도록 정서적 분위기를 조성하려 한다.",
+      "업무를 시작하기 전에 전체 흐름과 계획을 먼저 세운다.",
+      "장기 일정을 스스로 정리해두는 편이다.",
+      "갑작스러운 요청보다는 미리 계획된 일정 내 일을 선호한다.",
+      "업무의 우선순위를 정리해서 실천하려 노력한다.",
+      "어떤 일을 할 때 그 이유와 배경을 먼저 이해하려 한다.",
+      "일을 시작하기 전에 전체 구조와 흐름을 먼저 설계한다.",
+      "반복되는 문제를 시스템적으로 해결하려는 편이다.",
+      "회의나 업무 프로세스를 정형화하고 표준을 만드는 걸 선호한다.",
+      "팀원들이 업무를 혼란없이 따라올 수 있도록 체계를 만든다.",
+      "감에 의존하기보다는 데이터와 구조에 기반한 판단을 선호한다.",
+      "새로운 시도나 도전을 통해 배우는 데 가치를 둔다.",
+      "실수를 하더라도 그 안에서 배울 점을 찾으려고 한다.",
+      "실패보다 배움의 기회를 놓치는 것을 더 두려워한다.",
+      "반복적인 업무보다 배움이 있는 과제를 선호한다.",
+      "평소 다양한 정보나 지식에 호기심을 가지는 편이다.",
+      "팀원에게 바로 답을 주기보다는 스스로 생각해보도록 질문한다.",
+      "대화할 때 판단 없이 먼저 경청하려고 노력한다.",
+      "팀원 개개인의 성장 목표에 관심이 많다.",
+      "단기 성과보다 장기적 역량 개발을 중효하게 여긴다.",
+      "[함께 성장하자]는 메시지를 자주 팀원에게 전달한다."
+    ];
+
+    // 유형 매핑: 1~10 -> Achiever, 11~20 -> Collaborator, 21~30 -> Planner, 31~40 -> Learner
+    const typeMeta = {
+      "Achiever": { range: [1,10], desc: "목표 지향적이며 실행력이 뛰어난 리더. 빠르게 성과를 내고 팀을 밀어붙이는 스타일입니다." },
+      "Collaborator": { range: [11,20], desc: "관계 중심의 리더. 팀의 분위기와 구성원 간 협력을 중시합니다." },
+      "Planner": { range: [21,30], desc: "계획적이고 체계적인 리더. 프로세스와 구조를 통해 안정적 성과를 만듭니다." },
+      "Learner": { range: [31,40], desc: "성장과 학습을 중시하는 리더. 실험과 배움을 통해 장기적 성장을 추구합니다." }
+    };
+
+    const qContainer = document.getElementById('questions');
+
+    function createQuestionHTML(index, text){
+      const qNum = index + 1;
+      const qDiv = document.createElement('div');
+      qDiv.className = 'q';
+      qDiv.innerHTML = `
+        <strong>${qNum}. ${escapeHtml(text)}</strong>
+        <div class="choices" role="radiogroup" aria-labelledby="q${qNum}">
+          ${[1,2,3,4,5].map(v => `
+            <div class="choice">
+              <input type="radio" id="q${qNum}_v${v}" name="q${qNum}" value="${v}">
+              <label for="q${qNum}_v${v}">${v}</label>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      return qDiv;
+    }
+
+    // escape for safety
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, function(m){ return ({'&':'&','<':'<','>':'>','"':''',"'":'''}[m]); });
+    }
+
+    // render questions
+    questions.forEach((t,i) => {
+      qContainer.appendChild(createQuestionHTML(i,t));
+    });
+
+    // buttons
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const backBtn = document.getElementById('backBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const testPage = document.getElementById('testPage');
+    const resultPage = document.getElementById('resultPage');
+    const primaryTypeEl = document.getElementById('primaryType');
+    const primaryDescEl = document.getElementById('primaryDesc');
+    const scoreTableBody = document.querySelector('#scoreTable tbody');
+
+    // helper to get selected values; returns null if any unanswered
+    function getAllAnswers(){
+      const answers = [];
+      for(let i=1;i<=40;i++){
+        const els = document.getElementsByName('q'+i);
+        let val = null;
+        for(const el of els){
+          if(el.checked){ val = parseInt(el.value,10); break; }
+        }
+        if(val === null) return null;
+        answers.push(val);
+      }
+      return answers;
+    }
+
+    // compute sums by category
+    function computeScores(answers){
+      // buckets: indices 0-9 -> Achiever, 10-19 -> Collaborator, 20-29 -> Planner, 30-39 -> Learner
+      const sums = {
+        Achiever: 0,
+        Collaborator: 0,
+        Planner: 0,
+        Learner: 0
+      };
+      answers.forEach((v, idx) => {
+        if(idx < 10) sums.Achiever += v;
+        else if(idx < 20) sums.Collaborator += v;
+        else if(idx < 30) sums.Planner += v;
+        else sums.Learner += v;
+      });
+      return sums;
+    }
+
+    function sortTypesByScore(sums){
+      // returns array of [type,score] sorted desc; tie handled by alphabetical stable sort fallback
+      const arr = Object.keys(sums).map(k => [k, sums[k]]);
+      arr.sort((a,b) => {
+        if(b[1] !== a[1]) return b[1] - a[1];
+        // deterministic tie-breaker: predefined order Achiever, Collaborator, Planner, Learner
+        const order = ["Achiever","Collaborator","Planner","Learner"];
+        return order.indexOf(a[0]) - order.indexOf(b[0]);
+      });
+      return arr;
+    }
+
+    function showResult(sums){
+      const sorted = sortTypesByScore(sums);
+      const topScore = sorted[0][1];
+      // find types with topScore (in case of tie show combined label)
+      const topTypes = sorted.filter(s => s[1] === topScore).map(s => s[0]);
+      const topLabel = topTypes.join(' / ');
+      primaryTypeEl.textContent = topLabel;
+      // if multiple types tied, join descriptions
+      const descArr = topTypes.map(t => typeMeta[t].desc);
+      primaryDescEl.textContent = descArr.join(' ');
+
+      // populate table
+      scoreTableBody.innerHTML = '';
+      sorted.forEach((row, idx) => {
+        const [type, score] = row;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="width:56px;font-weight:800;">${idx+1}위</td>
+          <td><span class="type-pill">${type}</span></td>
+          <td style="font-weight:800;">${score} / 50</td>
+          <td class="small">${escapeHtml(typeMeta[type].desc)}</td>
+        `;
+        scoreTableBody.appendChild(tr);
+      });
+
+      // toggle pages
+      testPage.style.display = 'none';
+      resultPage.style.display = 'block';
+      // scroll to top of result
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    submitBtn.addEventListener('click', () => {
+      const answers = getAllAnswers();
+      if(!answers){
+        alert('모든 문항에 응답해 주세요. (총 40문항)');
+        // find first unanswered and focus
+        for(let i=1;i<=40;i++){
+          const els = document.getElementsByName('q'+i);
+          let any = false;
+          for(const el of els) if(el.checked) any = true;
+          if(!any){
+            const firstInput = document.querySelector(`#q${i}_v1`);
+            if(firstInput) firstInput.scrollIntoView({behavior:'smooth', block:'center'});
+            break;
+          }
+        }
+        return;
+      }
+      const sums = computeScores(answers);
+      showResult(sums);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if(confirm('테스트를 초기화하겠습니까? 모든 선택이 사라집니다.')) {
+        for(let i=1;i<=40;i++){
+          const els = document.getElementsByName('q'+i);
+          for(const el of els) el.checked = false;
+        }
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+    });
+
+    backBtn.addEventListener('click', () => {
+      // show test page again
+      resultPage.style.display = 'none';
+      testPage.style.display = 'block';
+      // keep answers (user can edit). scroll to top.
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    exportBtn.addEventListener('click', () => {
+      // copy result summary to clipboard
+      const rows = Array.from(scoreTableBody.querySelectorAll('tr')).map(tr => {
+        const t = tr.children;
+        return `${t[0].innerText}\t${t[1].innerText}\t${t[2].innerText}\t${t[3].innerText}`;
+      }).join('\\n');
+      const content = `인재양성과정 리더십 유형 테스트 결과\\n주요 유형: ${primaryTypeEl.textContent}\\n\\n유형별 점수:\\n${rows}`;
+      navigator.clipboard?.writeText(content).then(() => {
+        alert('결과가 클립보드에 복사되었습니다. (붙여넣기하여 저장하세요)');
+      }).catch(() => {
+        alert('클립보드 복사에 실패했습니다. 결과를 수동으로 복사해주세요.');
+      });
+    });
+
+    // accessibility: keyboard support for labels (checked handled by input)
+    // pre-check none
+
+    // END of script
+  </script>
+</body>
+</html>
